@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="it" class="h-full bg-[#080808] scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>LOLLO 🇨🇳🐉 — Finds & QC Database</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lollo: {
+                            red: '#E50914',
+                            redBright: '#FF1E2D',
+                            redDark: '#99040C',
+                            bg: '#080808',
+                            surface: '#111114',
+                            surfaceElevated: '#18181D',
+                            border: '#26262E',
+                            borderRed: 'rgba(229, 9, 20, 0.42)'
+                        }
+                    },
+                    boxShadow: {
+                        neonRed: '0 0 24px rgba(229, 9, 20, 0.35), 0 0 48px rgba(229, 9, 20, 0.14)',
+                        metalCard: '0 14px 34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06)'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lollo-red: #E50914;
+            --lollo-bg: #080808;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #080808;
+            color: #FFFFFF;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(229, 9, 20, 0.16) 0%, transparent 46%),
+                repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 72px);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-display {
+            font-family: 'Bebas Neue', 'Inter', sans-serif;
+            letter-spacing: 0.04em;
+        }
+
+        .metallic-text {
+            background: linear-gradient(180deg, #FFFFFF 12%, #E2E2E8 52%, #9A9AA6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .crimson-metal-btn {
+            background: linear-gradient(135deg, #FF1E2D 0%, #E50914 48%, #9E050D 100%);
+            box-shadow: 0 6px 24px rgba(229, 9, 20, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+        }
+
+        .crimson-metal-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            box-shadow: 0 10px 30px rgba(229, 9, 20, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        }
+
+        .crimson-metal-btn:active {
+            transform: scale(0.98);
+        }
+
+        .street-panel {
+            background: linear-gradient(180deg, rgba(22, 22, 27, 0.96) 0%, rgba(12, 12, 15, 0.98) 100%);
+            border: 1px solid #26262E;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+
+        .street-panel:hover {
+            border-color: rgba(229, 9, 20, 0.55);
+        }
+
+        .dragon-float {
+            animation: dragonPulse 5.5s ease-in-out infinite;
+        }
+
+        @keyframes dragonPulse {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 18px rgba(229, 9, 20, 0.34));
+            }
+            50% {
+                transform: translateY(-5px) scale(1.015);
+                filter: drop-shadow(0 0 28px rgba(229, 9, 20, 0.55));
+            }
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #26262E; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E50914; }
+    </style>
+</head>
+<body class="text-white min-h-full flex flex-col bg-[#080808] selection:bg-[#E50914] selection:text-white">
+
+    <!-- Top Announcement Bar (BBDBuy Coupon Banner) -->
+    <a href="https://www.bbdbuyeu.com/m/register?inviteCode=obZGeO" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-[#8E040B] via-[#E50914] to-[#8E040B] hover:brightness-110 text-white text-sm sm:text-base md:text-lg font-black py-4 sm:py-4.5 px-4 text-center transition-all flex items-center justify-center gap-2.5 tracking-wide border-b border-red-400/35 shadow-lg shadow-red-950/60">
+        <span>🇨🇳🐉 REGISTRATI PER I COUPON 🐉🇨🇳</span>
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+    </a>
+
+    <!-- Navigation Header -->
+    <header class="border-b border-[#26262E] bg-[#080808]/90 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+            <!-- Top Left Logo -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                <span class="w-9 h-9 rounded-xl bg-[#141418] border border-[#E50914]/50 flex items-center justify-center shadow-[0_0_16px_rgba(229,9,20,0.28)] group-hover:border-[#E50914] transition">
+                    <svg class="w-5 h-5 text-[#FF1E2D]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 46c6-12 18-16 28-12 6 2 10-2 12-8" />
+                        <path d="M44 16l8-4-2 8 6 4-8 2-2 7-4-6-7 1 5-6-3-6 7 3z" fill="currentColor" stroke="none" />
+                        <path d="M18 34c-4-7-2-16 5-20 4 4 5 10 2 16" />
+                        <path d="M26 39l-5 11m14-12l6 10" />
+                    </svg>
+                </span>
+                <span class="font-display text-2xl sm:text-3xl tracking-wider text-white flex items-center gap-1.5">
+                    <span class="text-[#FF1E2D] drop-shadow-[0_0_12px_rgba(229,9,20,0.65)]">LOLLO</span>
+                    <span class="text-sm sm:text-base font-sans">🇨🇳🐉</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-zinc-300">
+                <a href="#best-finds" class="hover:text-[#FF1E2D] transition-colors">Best Finds</a>
+                <a href="#novita-qc" class="hover:text-[#FF1E2D] transition-colors">Novità & QC</a>
+                <a href="#catalogo" class="hover:text-[#FF1E2D] transition-colors">Catalogo</a>
+                <a href="#bbdbuy-promo" class="hover:text-[#FF1E2D] transition-colors">BBDBuy</a>
+            </nav>
+
+            <!-- Top Right Label Only -->
+            <div class="flex items-center">
+                <span class="font-display text-xl sm:text-2xl tracking-wider text-white">
+                    LORENZO <span class="text-[#FF1E2D]">CN</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col">
+
+        <!-- Hero Section -->
+        <section class="street-panel rounded-3xl p-6 sm:p-10 lg:p-12 mb-10 relative overflow-hidden border-[#E50914]/35">
+            <div class="pointer-events-none absolute -top-24 -right-16 w-80 h-80 rounded-full bg-[#E50914]/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-[#E50914]/10 blur-3xl"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                <div class="lg:col-span-8 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E50914]/15 border border-[#E50914]/45 text-[#FF3B47] text-[11px] font-extrabold uppercase tracking-widest mb-4">
+                        <span>LOLLO 🇨🇳🐉</span>
+                        <span class="text-white/50">•</span>
+                        <span>STREETWEAR & QC DATABASE</span>
+                    </div>
+
+                    <h1 class="font-display text-5xl sm:text-6xl md:text-7xl leading-[0.95] metallic-text mb-4">
+                        WELCOME TO LOLLO'S WORLD
+                    </h1>
+
+                    <p class="text-sm sm:text-base md:text-lg text-zinc-300 max-w-2xl mx-auto lg:mx-0 mb-7 leading-relaxed">
+                        Discover the best finds from China. Selezione curata tra sneakers, abbigliamento e accessori, convertitore link BBDBuy e controlli qualità per il tuo haul.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                        <a href="#catalogo" class="crimson-metal-btn w-full sm:w-auto text-white text-xs sm:text-sm font-black uppercase tracking-wider px-7 py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+                            <span>EXPLORE FINDS</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+
+                        <button onclick="openProductModal()" class="crimson-metal-btn w-full sm:w-auto text-white text-xs sm:text-sm font-black uppercase tracking-wider px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                            <span>Aggiungi Prodotto</span>
+                        </button>
+
+                        <button onclick="toggleConverterModal(true)" class="w-full sm:w-auto bg-[#15151B] hover:bg-[#1F1F28] text-white border border-white/15 hover:border-[#E50914]/50 text-xs sm:text-sm font-bold px-6 py-3.5 rounded-xl transition inline-flex items-center justify-center gap-2">
+                            <span>Converti Link BBDBuy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Circular Image Frame (Click or URL option without permanent localStorage save) -->
+                <div class="lg:col-span-4 flex flex-col items-center justify-center gap-2.5">
+                    <div onclick="promptCircleImage()" title="Clicca per inserire l'immagine" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-[#0B0B0E] border-2 border-[#E50914]/55 hover:border-[#FF1E2D] flex items-center justify-center p-1.5 shadow-neonRed dragon-float relative overflow-hidden cursor-pointer">
+                        <div class="w-full h-full rounded-full bg-[#121217] border border-white/10 overflow-hidden flex items-center justify-center relative">
+                            <img id="circleCustomImg" src="" alt="Immagine LOLLO" class="hidden w-full h-full object-cover">
+                            <div id="circleDefaultIcon" class="flex items-center justify-center">
+                                <svg class="w-16 h-16 text-[#FF1E2D]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M22 86C30 64 46 56 64 60C78 63 89 54 94 40" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                                    <path d="M34 72C26 60 30 43 44 37C51 44 52 55 46 65" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                                    <path d="M58 60C54 46 63 32 78 31C84 39 81 50 72 56" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                                    <path d="M88 26L94 16L98 27L109 29L100 35L103 46L94 39L85 46L88 35L79 29L88 26Z" fill="#FF1E2D"/>
+                                    <path d="M38 78L28 96M62 63L72 84" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+                                    <circle cx="94" cy="32" r="2.5" fill="#FFFFFF"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="promptCircleImage()" class="bg-[#18181F] hover:bg-[#24242E] text-zinc-200 border border-[#E50914]/45 text-[11px] font-bold py-1.5 px-3.5 rounded-xl transition">
+                            Inserisci immagine
+                        </button>
+                        <button type="button" id="clearCircleImgBtn" onclick="clearCircleImage()" title="Rimuovi immagine" class="hidden bg-[#18181F] hover:bg-[#E50914] text-zinc-200 border border-white/15 text-[11px] font-bold py-1.5 px-2.5 rounded-xl transition">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Editorial Highlights: Best Finds, Novità & Guide QC -->
+        <section id="best-finds" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-10">
+            <div class="street-panel rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] font-black uppercase tracking-widest text-[#FF1E2D] bg-[#E50914]/15 border border-[#E50914]/35 px-2.5 py-1 rounded-md">Migliori Prodotti</span>
+                    <span class="text-xs font-mono text-zinc-400">TOP FINDS</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl text-white mb-2">I MIGLIORI PRODOTTI</h2>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    Selezione rapida dei pezzi più richiesti tra sneakers, felpe, pantaloni e accessori con link diretti pronti all'uso.
+                </p>
+            </div>
+
+            <div id="novita-qc" class="street-panel rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] font-black uppercase tracking-widest text-[#FF1E2D] bg-[#E50914]/15 border border-[#E50914]/35 px-2.5 py-1 rounded-md">Novità</span>
+                    <span class="text-xs font-mono text-zinc-400">FRESH DROPS</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl text-white mb-2">ULTIME NOVITÀ</h2>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    I prodotti aggiunti di recente compaiono in cima con l'ordinamento <strong>Recenti</strong> e si aggiornano istantaneamente nel tuo catalogo.
+                </p>
+            </div>
+
+            <div class="street-panel rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-[11px] font-black uppercase tracking-widest text-[#FF1E2D] bg-[#E50914]/15 border border-[#E50914]/35 px-2.5 py-1 rounded-md">Guide & QC</span>
+                    <span class="text-xs font-mono text-zinc-400">QUALITY CHECK</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl text-white mb-2">GUIDE E CONTROLLI QC</h2>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    Controlla cuciture, taglie, proporzioni, materiali e foto in warehouse prima della spedizione, convertendo al volo i link Weidian, Taobao e 1688.
+                </p>
+            </div>
+        </section>
+
+        <!-- Quick Link Converter Box -->
+        <section class="w-full street-panel rounded-2xl p-5 md:p-6 mb-8 border-[#E50914]/40 relative overflow-hidden">
+            <div class="flex items-center gap-2 text-[#FF1E2D] font-extrabold text-sm mb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                <span>Convertitore Link Rapido BBDBuy</span>
+            </div>
+            <p class="text-xs text-zinc-300 mb-4">Incolla un qualsiasi link (Weidian, Taobao, 1688) per visualizzarlo correttamente sulla piattaforma.</p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <input type="text" id="quickUrlInput" placeholder="Incolla qui il link di Weidian, Taobao o 1688..." class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-4 py-3.5 text-xs sm:text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914] transition">
+                <button onclick="convertQuickLink()" class="crimson-metal-btn w-full sm:w-auto text-white text-xs sm:text-sm font-extrabold px-6 py-3.5 rounded-xl whitespace-nowrap flex items-center justify-center gap-2">
+                    <span>Converti Link</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+
+            <!-- Output area for generated link -->
+            <div id="quickOutputArea" class="hidden mt-4 pt-4 border-t border-[#26262E]">
+                <label class="text-[11px] font-bold text-[#FF1E2D] uppercase tracking-wider block mb-1">Il tuo Link Convertito:</label>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input type="text" id="quickResultInput" readonly class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs font-mono text-zinc-200 focus:outline-none">
+                    <button onclick="copyConvertedLink()" class="bg-[#18181F] hover:bg-[#24242E] text-white border border-[#E50914]/40 text-xs font-bold px-4 py-2.5 rounded-xl transition whitespace-nowrap flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#FF1E2D]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span id="copyBtnText">Copia</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search and Filter Container -->
+        <section id="catalogo" class="w-full street-panel rounded-2xl p-4 sm:p-6 mb-8">
+            <!-- Search Input -->
+            <div class="mb-4">
+                <div class="relative">
+                    <input type="text" id="searchInput" oninput="filterProducts()" placeholder="Cerca reps, marche, categorie... (es. Nike, Jordan, Supreme)" class="w-full bg-[#080808] border border-[#26262E] rounded-xl pl-10 pr-4 py-3.5 text-xs sm:text-sm font-medium text-white placeholder-zinc-500 focus:outline-none focus:border-[#E50914] transition">
+                    <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2" id="categoriesContainer">
+                <!-- Dynamically populated categories -->
+            </div>
+
+            <!-- Sort Controls -->
+            <div class="flex flex-wrap items-center justify-between border-t border-[#26262E] pt-4 mt-2 text-xs font-semibold text-zinc-400 gap-3">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-4">
+                    <span class="text-white/80 font-extrabold">ORDINA:</span>
+                    <button onclick="setSort('trending')" id="sortTrending" class="text-[#FF1E2D] font-bold transition-colors">Recenti</button>
+                    <button onclick="setSort('price-desc')" id="sortPriceDesc" class="hover:text-white transition-colors">Prezzo ↑ (Più alto)</button>
+                    <button onclick="setSort('price-asc')" id="sortPriceAsc" class="hover:text-white transition-colors">Prezzo ↓ (Più basso)</button>
+                    <button onclick="setSort('name')" id="sortName" class="hover:text-white transition-colors">Nome (A-Z)</button>
+                </div>
+
+                <div class="text-right">
+                    Totale: <strong id="productCount" class="text-white">0</strong> prodotti
+                </div>
+            </div>
+        </section>
+
+        <!-- Vertical Product Grid Layout -->
+        <section id="productsGrid" class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 mb-12">
+            <!-- Products will be dynamically inserted here in vertical cards -->
+        </section>
+
+        <!-- BBDBuy Dedicated Promotion Section -->
+        <section id="bbdbuy-promo" class="street-panel rounded-3xl p-6 sm:p-10 border-[#E50914]/45 relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-20 -bottom-20 w-72 h-72 rounded-full bg-[#E50914]/15 blur-3xl"></div>
+
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E50914]/15 border border-[#E50914]/40 text-[#FF3B47] text-[11px] font-black uppercase tracking-widest mb-3">
+                        <span>PARTNER AGENT</span>
+                        <span>•</span>
+                        <span>BBDBUY</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-5xl text-white mb-2">
+                        REGISTRATI PER I COUPON
+                    </h2>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                        Registrati per i coupon su BBDBuy con <strong class="text-white">LOLLO 🇨🇳🐉</strong>, secondo le condizioni e i termini dell'offerta attiva sulla piattaforma.
+                    </p>
+                </div>
+
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                    <a href="https://www.bbdbuyeu.com/m/register?inviteCode=obZGeO" target="_blank" rel="noopener noreferrer" class="crimson-metal-btn text-white text-sm sm:text-base font-black uppercase tracking-wider px-8 py-4 rounded-xl text-center whitespace-nowrap">
+                        REGISTRATI PER I COUPON
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#26262E] bg-[#080808] py-6 px-4 text-center text-xs text-zinc-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="font-display text-lg tracking-wider text-white">LOLLO <span class="text-[#FF1E2D]">🇨🇳🐉</span></span>
+            <span>Catalogo Finds, QC Database & BBDBuy Link Converter</span>
+        </div>
+    </footer>
+
+    <!-- Product Modal (Add / Edit) -->
+    <div id="productModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="street-panel rounded-2xl p-6 max-w-lg w-full relative max-h-[90vh] overflow-y-auto border-[#E50914]/40">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h2 id="modalTitle" class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                <span class="text-[#FF1E2D]">Aggiungi</span> Prodotto
+            </h2>
+            <p class="text-xs text-zinc-400 mb-5">Inserisci o modifica i dettagli del prodotto nel tuo catalogo.</p>
+
+            <form id="productForm" onsubmit="handleProductSubmit(event)" class="space-y-4">
+                <input type="hidden" id="editProductId">
+
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Nome Prodotto *</label>
+                    <input type="text" id="pName" required placeholder="es. Jordan 1 Retro High Travis Scott" class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#E50914]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Prezzo ($) *</label>
+                        <input type="number" step="0.01" id="pPrice" required placeholder="55.00" class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#E50914]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Categoria *</label>
+                        <select id="pCategory" required class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#E50914]">
+                            <option value="shoes">Scarpe</option>
+                            <option value="pants">Pantaloni</option>
+                            <option value="shirts">Magliette</option>
+                            <option value="jackets">Giacche</option>
+                            <option value="hoodies">Felpe</option>
+                            <option value="accessories">Accessori</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">URL Immagine *</label>
+                    <input type="url" id="pImage" required placeholder="https://..." class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#E50914]">
+                    <p class="text-[10px] text-zinc-500 mt-1">Puoi inserire un link diretto all'immagine del prodotto.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Link Prodotto *</label>
+                    <input type="url" id="pUrl" required placeholder="https://..." class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#E50914]">
+                    <p class="text-[10px] text-zinc-500 mt-1">Inserisci direttamente il link del prodotto. Non verrà modificato in automatico.</p>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="closeProductModal()" class="w-1/2 bg-[#16161C] hover:bg-[#22222B] text-zinc-200 text-xs font-bold py-3 rounded-xl transition border border-[#26262E]">
+                        Annulla
+                    </button>
+                    <button type="submit" class="crimson-metal-btn w-1/2 text-white text-xs font-bold py-3 rounded-xl">
+                        Salva Prodotto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Converter Modal -->
+    <div id="converterModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="street-panel rounded-2xl p-6 max-w-lg w-full relative border-[#E50914]/40">
+            <button onclick="toggleConverterModal(false)" class="absolute top-4 right-4 text-zinc-400 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <h2 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                <span class="text-[#FF1E2D]">BBDBuy</span> Link Converter
+            </h2>
+            <p class="text-xs text-zinc-400 mb-4">Incolla qualsiasi link Weidian, Taobao o 1688 per generare il link compatibile.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Link Prodotto Originale</label>
+                    <input type="text" id="modalUrlInput" placeholder="https://weidian.com/item.html?itemID=..." class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#E50914]">
+                </div>
+
+                <button onclick="convertModalLink()" class="crimson-metal-btn w-full text-white text-xs font-bold py-3 rounded-xl">
+                    Converti ora
+                </button>
+
+                <div id="modalOutputArea" class="hidden space-y-1 pt-2">
+                    <label class="block text-xs font-semibold text-[#FF1E2D]">Link Generato</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="modalResultInput" readonly class="w-full bg-[#080808] border border-[#26262E] rounded-xl px-3 py-2 text-xs font-mono text-zinc-200">
+                        <button onclick="copyModalLink()" class="bg-[#18181F] border border-[#E50914]/40 text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-[#24242E] transition">Copia</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        const affiliateCode = "obZGeO";
+
+        function setCircleImage(url) {
+            const img = document.getElementById("circleCustomImg");
+            const icon = document.getElementById("circleDefaultIcon");
+            const clearBtn = document.getElementById("clearCircleImgBtn");
+            if (url && url.trim()) {
+                img.src = url.trim();
+                img.classList.remove("hidden");
+                icon.classList.add("hidden");
+                if (clearBtn) clearBtn.classList.remove("hidden");
+            } else {
+                img.src = "";
+                img.classList.add("hidden");
+                icon.classList.remove("hidden");
+                if (clearBtn) clearBtn.classList.add("hidden");
+            }
+        }
+
+        function promptCircleImage() {
+            const currentSrc = document.getElementById("circleCustomImg").src || "";
+            const input = prompt("Inserisci il link (URL) dell'immagine:", currentSrc.startsWith("http") ? currentSrc : "");
+            if (input === null) return;
+            setCircleImage(input.trim());
+        }
+
+        function clearCircleImage() {
+            setCircleImage("");
+        }
+
+        let categories = [
+            { id: 'all', name: 'Tutti i Prodotti', count: 0 },
+            { id: 'shoes', name: 'Scarpe', count: 0 },
+            { id: 'pants', name: 'Pantaloni', count: 0 },
+            { id: 'shirts', name: 'Magliette', count: 0 },
+            { id: 'jackets', name: 'Giacche', count: 0 },
+            { id: 'hoodies', name: 'Felpe', count: 0 },
+            { id: 'accessories', name: 'Accessori', count: 0 }
+        ];
+
+        const categoryLabels = {
+            shoes: 'Sneakers & Scarpe',
+            pants: 'Pantaloni',
+            shirts: 'Magliette',
+            jackets: 'Giacche',
+            hoodies: 'Felpe',
+            accessories: 'Accessori'
+        };
+
+        let activeCategory = 'all';
+        let currentSort = 'trending';
+
+        let products = loadProductsFromStorage();
+
+        function loadProductsFromStorage() {
+            const stored = localStorage.getItem('lorenzo_deals_products');
+            if (stored) {
+                try {
+                    return JSON.parse(stored);
+                } catch (e) {
+                    console.error("Errore durante il caricamento dei prodotti:", e);
+                }
+            }
+            return [];
+        }
+
+        function saveProductsToStorage() {
+            localStorage.setItem('lorenzo_deals_products', JSON.stringify(products));
+            updateCategoryCounts();
+            renderCategories();
+            filterProducts();
+        }
+
+        function updateCategoryCounts() {
+            categories.forEach(cat => {
+                if (cat.id === 'all') {
+                    cat.count = products.length;
+                } else {
+                    cat.count = products.filter(p => p.category === cat.id).length;
+                }
+            });
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat.id === activeCategory;
+                return `
+                    <button onclick="setCategory('${cat.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                        isActive
+                        ? 'crimson-metal-btn text-white'
+                        : 'bg-[#080808] hover:bg-[#16161D] text-zinc-300 border border-[#26262E]'
+                    }">
+                        <span>${cat.name}</span>
+                        <span class="${isActive ? 'bg-black/30 text-white' : 'bg-[#16161D] text-zinc-400'} text-[10px] px-1.5 py-0.5 rounded-md font-extrabold">
+                            ${cat.count}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setCategory(id) {
+            activeCategory = id;
+            renderCategories();
+            filterProducts();
+        }
+
+        function setSort(sortType) {
+            currentSort = sortType;
+            ['sortTrending', 'sortPriceAsc', 'sortPriceDesc', 'sortName'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.className = "hover:text-white transition-colors";
+            });
+
+            if (sortType === 'trending' && document.getElementById('sortTrending')) document.getElementById('sortTrending').className = "text-[#FF1E2D] font-bold transition-colors";
+            if (sortType === 'price-desc' && document.getElementById('sortPriceDesc')) document.getElementById('sortPriceDesc').className = "text-[#FF1E2D] font-bold transition-colors";
+            if (sortType === 'price-asc' && document.getElementById('sortPriceAsc')) document.getElementById('sortPriceAsc').className = "text-[#FF1E2D] font-bold transition-colors";
+            if (sortType === 'name' && document.getElementById('sortName')) document.getElementById('sortName').className = "text-[#FF1E2D] font-bold transition-colors";
+
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = products.filter(p => {
+                const matchesCategory = activeCategory === 'all' || p.category === activeCategory;
+                const matchesQuery = p.name.toLowerCase().includes(query);
+                return matchesCategory && matchesQuery;
+            });
+
+            if (currentSort === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            if (currentSort === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            if (currentSort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+            if (currentSort === 'trending') filtered.sort((a, b) => (b.id || 0) - (a.id || 0));
+
+            document.getElementById('productCount').innerText = filtered.length;
+            const grid = document.getElementById('productsGrid');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center text-zinc-300 street-panel rounded-2xl p-6">
+                        <div class="w-12 h-12 rounded-xl bg-[#080808] text-[#FF1E2D] flex items-center justify-center mx-auto mb-3 border border-[#E50914]/40 font-display text-xl">
+                            🐉
+                        </div>
+                        <p class="text-base font-bold text-white mb-1">Nessun prodotto presente</p>
+                        <p class="text-xs text-zinc-400 max-w-md mx-auto mb-4">
+                            Il catalogo è attualmente vuoto. Premi il pulsante qui sotto per aggiungere il tuo primo prodotto!
+                        </p>
+                        <button onclick="openProductModal()" class="crimson-metal-btn text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                            <span>Aggiungi un Prodotto Ora</span>
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const catLabel = categoryLabels[p.category] || p.category;
+                return `
+                    <div class="street-panel rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between group relative hover:-translate-y-1">
+                        <div>
+                            <!-- Vertical Image Box -->
+                            <div class="w-full aspect-square sm:h-64 bg-[#080808] rounded-xl overflow-hidden mb-3.5 relative border border-[#26262E]">
+                                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x600/111114/E50914?text=LOLLO+FINDS'">
+
+                                <span class="absolute top-2.5 left-2.5 bg-black/80 text-white border border-white/15 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md backdrop-blur-md">
+                                    ${catLabel}
+                                </span>
+
+                                <!-- Edit and Delete overlay buttons -->
+                                <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5 opacity-95 group-hover:opacity-100 transition-opacity z-10">
+                                    <button onclick="editProduct('${p.id}')" title="Modifica Prodotto" class="bg-black/80 hover:bg-amber-500 text-white p-2 rounded-lg backdrop-blur-md border border-white/10 transition shadow">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                    </button>
+                                    <button onclick="deleteProduct('${p.id}')" title="Elimina Prodotto" class="bg-black/80 hover:bg-[#E50914] text-white p-2 rounded-lg backdrop-blur-md border border-white/10 transition shadow">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <h3 class="text-xs sm:text-sm font-bold text-white mb-2 line-clamp-2 leading-snug group-hover:text-[#FF3B47] transition-colors min-h-[2.5rem]">
+                                ${p.name}
+                            </h3>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="pt-3 border-t border-[#26262E] mt-2 flex flex-col gap-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] text-zinc-400 uppercase font-semibold tracking-wider">Prezzo</span>
+                                <span class="text-base sm:text-lg font-black text-[#FF1E2D] font-mono">$${Number(p.price).toFixed(2)}</span>
+                            </div>
+                            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="crimson-metal-btn w-full text-white text-xs font-black py-3 px-3 rounded-xl text-center tracking-wider block uppercase">
+                                VAI AL PRODOTTO
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openProductModal(isEdit = false) {
+            const modal = document.getElementById('productModal');
+            const title = document.getElementById('modalTitle');
+            if (!isEdit) {
+                document.getElementById('productForm').reset();
+                document.getElementById('editProductId').value = '';
+                title.innerHTML = '<span class="text-[#FF1E2D]">Aggiungi</span> Prodotto';
+            } else {
+                title.innerHTML = '<span class="text-[#FF1E2D]">Modifica</span> Prodotto';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function handleProductSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editProductId').value;
+            const name = document.getElementById('pName').value.trim();
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const category = document.getElementById('pCategory').value;
+            const image = document.getElementById('pImage').value.trim();
+            const rawUrl = document.getElementById('pUrl').value.trim();
+
+            // Salva il link ESATTAMENTE come inserito dall'utente
+            const finalUrl = rawUrl;
+
+            if (editId) {
+                const index = products.findIndex(p => p.id === editId);
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        name,
+                        price,
+                        category,
+                        image,
+                        url: finalUrl
+                    };
+                }
+            } else {
+                const newProduct = {
+                    id: Date.now().toString(),
+                    name,
+                    price,
+                    category,
+                    image,
+                    url: finalUrl
+                };
+                products.unshift(newProduct);
+            }
+
+            saveProductsToStorage();
+            closeProductModal();
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('editProductId').value = product.id;
+            document.getElementById('pName').value = product.name;
+            document.getElementById('pPrice').value = product.price;
+            document.getElementById('pCategory').value = product.category;
+            document.getElementById('pImage').value = product.image;
+            document.getElementById('pUrl').value = product.url;
+
+            openProductModal(true);
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            saveProductsToStorage();
+        }
+
+        function generateAffiliateUrl(rawUrl) {
+            if (!rawUrl || !rawUrl.trim()) return "";
+            const cleanUrl = rawUrl.trim();
+            if (cleanUrl.includes("bbdbuyeu.com")) return cleanUrl;
+            const encodedUrl = encodeURIComponent(cleanUrl);
+            return `https://www.bbdbuyeu.com/m/register?inviteCode=${affiliateCode}&from=${encodedUrl}`;
+        }
+
+        function convertQuickLink() {
+            const input = document.getElementById('quickUrlInput').value;
+            if (!input) return;
+            const converted = generateAffiliateUrl(input);
+            document.getElementById('quickResultInput').value = converted;
+            document.getElementById('quickOutputArea').classList.remove('hidden');
+        }
+
+        function copyConvertedLink() {
+            const input = document.getElementById('quickResultInput');
+            input.select();
+            document.execCommand('copy');
+            const btnText = document.getElementById('copyBtnText');
+            btnText.innerText = "Copiato! ✓";
+            setTimeout(() => { btnText.innerText = "Copia"; }, 2000);
+        }
+
+        function toggleConverterModal(show) {
+            const modal = document.getElementById('converterModal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function convertModalLink() {
+            const input = document.getElementById('modalUrlInput').value;
+            if (!input) return;
+            const converted = generateAffiliateUrl(input);
+            document.getElementById('modalResultInput').value = converted;
+            document.getElementById('modalOutputArea').classList.remove('hidden');
+        }
+
+        function copyModalLink() {
+            const input = document.getElementById('modalResultInput');
+            input.select();
+            document.execCommand('copy');
+        }
+
+        window.onload = function() {
+            updateCategoryCounts();
+            renderCategories();
+            filterProducts();
+        };
+    </script>
+</body>
+</html>
